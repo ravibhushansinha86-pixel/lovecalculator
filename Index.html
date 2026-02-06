@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Calculator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+        h2 { color: #ff4b2b; }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ffd1d1;
+            border-radius: 10px;
+            outline: none;
+        }
+        button {
+            background: #ff4b2b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        button:hover { background: #ff416c; }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>❤️ Love Calculator</h2>
+    <input type="text" id="name1" placeholder="Your Name">
+    <input type="text" id="name2" placeholder="Their Name">
+    <br>
+    <button onclick="calculateLove()">Calculate</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateLove() {
+        const name1 = document.getElementById('name1').value.trim();
+        const name2 = document.getElementById('name2').value.trim();
+
+        if (name1 === "" || name2 === "") {
+            alert("Please enter both names!");
+            return;
+        }
+
+        // Simple random math for fun
+        const score = Math.floor(Math.random() * 101);
+        let message = "";
+
+        if (score > 80) message = "Perfect Match! 💍";
+        else if (score > 50) message = "Good Potential! 😊";
+        else message = "Maybe just friends... ☕";
+
+        document.getElementById('result').innerHTML = 
+            `Compatibility: ${score}%<br><small>${message}</small>`;
+    }
+</script>
+
+</body>
+</html>
